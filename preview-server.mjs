@@ -232,8 +232,12 @@ function renderPreviewHtml() {
       border: 1px solid rgba(255,255,255,0.3);
     }
     .preview-flex { display: flex; align-items: center; justify-content: space-between; }
-    .preview-nav { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; font-weight: 600; }
-    .preview-nav a { color: #111; text-decoration: none; }
+    .wp-block-navigation__container { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; font-weight: 600; align-items: center; }
+    .wp-block-navigation__container li { position: relative; }
+    .wp-block-navigation__container a { color: #111; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .wp-block-navigation__submenu-container { display: none; position: absolute; top: 100%; left: 0; min-width: 210px; background: #fff; border: 1px solid #ece8e1; list-style: none; margin: 0; padding: 0.5rem 0; box-shadow: 0 8px 20px rgba(0,0,0,0.08); z-index: 60; }
+    .wp-block-navigation__container li.has-child:hover > .wp-block-navigation__submenu-container { display: block; }
+    .wp-block-navigation__submenu-container a { display: block; padding: 0.5rem 1rem; font-weight: 500; font-size: 0.85rem; }
     .preview-hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
     .preview-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
     .preview-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
@@ -245,7 +249,6 @@ function renderPreviewHtml() {
       .preview-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 781px) {
-      .preview-nav { display: none; }
       .preview-hero-grid,
       .preview-cat-grid,
       .preview-grid-4,
@@ -269,16 +272,30 @@ function renderPreviewHtml() {
   <header class="sagely-header">
     <div class="sagely-header__inner preview-flex">
       <p class="sagely-logo" style="margin:0"><a class="sagely-logo__link" href="/"><span class="sagely-logo__first">NARC</span><span class="sagely-logo__badge">SPOTLIGHT</span></a></p>
-      <nav aria-label="Primary">
-        <ul class="preview-nav">
-          <li><a href="#where-to-start">Outfit Ideas</a></li>
-          <li><a href="#where-to-start">Style Guides</a></li>
-          <li><a href="#where-to-start">Trends</a></li>
-          <li><a href="#where-to-start">Style &amp; Fit Tools</a></li>
-          <li><a href="#about-author">About Us</a></li>
-          <li><a href="#footer">Contact Us</a></li>
-        </ul>
-      </nav>
+      <div class="sagely-header__controls preview-flex">
+        <nav class="wp-block-navigation" aria-label="Primary">
+          <ul class="wp-block-navigation__container">
+            <li><a class="wp-block-navigation-item__content" href="#outfits-feed">Outfit Ideas</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Style Guides</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#trends-feed">Trends</a></li>
+            <li class="has-child">
+              <a class="wp-block-navigation-item__content" href="#">Style &amp; Fit Tools ⌄</a>
+              <ul class="wp-block-navigation__submenu-container">
+                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Capsule Checklist</a></li>
+                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Fit &amp; Proportion Guide</a></li>
+              </ul>
+            </li>
+            <li><a class="wp-block-navigation-item__content" href="#about-author">About Us</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#footer">Contact Us</a></li>
+          </ul>
+        </nav>
+        <form role="search" method="get" action="/" class="wp-block-search__button-only wp-block-search__icon-button sagely-header-search wp-block-search">
+          <div class="wp-block-search__inside-wrapper">
+            <input class="wp-block-search__input" type="search" name="s" value="" placeholder="" aria-label="Search" />
+            <button aria-label="Search" class="wp-block-search__button" type="button"></button>
+          </div>
+        </form>
+      </div>
     </div>
   </header>
 
@@ -468,6 +485,7 @@ function renderPreviewHtml() {
     <hr class="sagely-footer__divider" />
     <p class="sagely-footer__copyright">© 2026 Sagely Chic | All Rights Reserved</p>
   </footer>
+  <script src="/assets/js/header.js"></script>
 </body>
 </html>`;
 }
